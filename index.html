@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101a22">
+    <title>Sentinel — Secure Code Review</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Sentinel home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>sentinel<span class="brand-period">.</span></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <button class="project-switcher" type="button" aria-label="Current project">
+          <span class="project-avatar">A</span>
+          <span class="project-copy"><strong>Acme Engineering</strong><small>Personal workspace</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <nav class="side-nav" aria-label="Main navigation">
+          <div class="nav-caption">SECURITY</div>
+          <a class="nav-link active" href="#review"><span class="nav-icon">⌘</span> Code review <span class="nav-count">01</span></a>
+          <a class="nav-link" href="#findings"><span class="nav-icon">◈</span> Findings</a>
+          <a class="nav-link" href="#guidelines"><span class="nav-icon">▤</span> Secure coding guide</a>
+          <div class="nav-caption nav-caption-spaced">WORKSPACE</div>
+          <a class="nav-link" href="#downloadReport"><span class="nav-icon">▧</span> Reports</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="privacy-card">
+            <span class="privacy-icon">◉</span>
+            <strong>Your code stays yours</strong>
+            <p>Analysis runs locally in your browser. Nothing is uploaded.</p>
+            <span class="privacy-status"><i></i> LOCAL ANALYSIS</span>
+          </div>
+          <button class="profile-button" type="button">
+            <span class="profile-avatar">JD</span>
+            <span class="profile-copy"><strong>Jordan Davis</strong><small>Security engineer</small></span>
+            <span class="more">···</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content" id="review">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Workspace</span><b>/</b><strong>Code review</strong></div>
+          <div class="topbar-actions"><span class="secure-badge"><i></i> Secure session</span><button class="help-button" type="button" aria-label="Help">?</button></div>
+        </header>
+
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> APPLICATION SECURITY</div>
+            <h1>Secure code review</h1>
+            <p>Find security issues early. Get clear, practical guidance to fix them.</p>
+          </div>
+          <div class="heading-meta"><span class="meta-shield">⬡</span><span>OWASP-aligned checks<br><strong>Python · JavaScript</strong></span></div>
+        </section>
+
+        <section class="setup-card" aria-label="Review configuration">
+          <div class="section-topline"><span class="step-number">01</span><div><h2>Configure your review</h2><p>Choose the language and application context to document your audit.</p></div><span class="step-complete">✓</span></div>
+          <div class="config-grid">
+            <label class="field"><span>PROGRAMMING LANGUAGE</span><span class="select-wrap"><select id="language"><option value="python">Python</option><option value="javascript">JavaScript</option></select><span class="select-chevron">⌄</span></span></label>
+            <label class="field"><span>APPLICATION TYPE</span><span class="select-wrap"><select id="appType"><option value="web-api">Web API / backend service</option><option value="web-app">Web application</option><option value="cli">CLI / file processing tool</option></select><span class="select-chevron">⌄</span></span></label>
+            <label class="field project-field"><span>PROJECT / FILE NAME <small>OPTIONAL</small></span><input id="projectName" type="text" placeholder="e.g. payments-api / auth.py" maxlength="80"></label>
+          </div>
+        </section>
+
+        <section class="editor-card" aria-label="Code to review">
+          <div class="editor-heading">
+            <div class="section-topline editor-title"><span class="step-number">02</span><div><h2>Review your code</h2><p>Paste a snippet or load an example to get started.</p></div></div>
+            <div class="editor-tools"><button class="text-button" id="loadExample" type="button"><span>↻</span> Load example</button><span class="tool-divider"></span><button class="text-button" id="clearCode" type="button">Clear</button></div>
+          </div>
+          <div class="code-window">
+            <div class="code-toolbar"><div class="file-tab"><span class="file-icon" id="fileIcon">Py</span><span id="fileLabel">sample.py</span><span class="tab-close">×</span></div><div class="code-toolbar-right"><span class="code-language" id="languageLabel">PYTHON</span><span class="code-dot"></span><span>LOCAL EDITOR</span></div></div>
+            <div class="code-input-wrap"><pre class="line-numbers" id="lineNumbers" aria-hidden="true"></pre><textarea id="codeInput" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Source code" placeholder="Paste your code here..."></textarea></div>
+            <div class="editor-footer"><span id="lineCount">0 lines</span><span><span class="privacy-lock">⌑</span> Code is analyzed locally and never leaves this browser</span></div>
+          </div>
+          <div class="editor-actions"><div class="hint"><span>✳</span> <span>Tip: include the complete function for more useful findings.</span></div><button class="analyze-button" id="analyzeButton" type="button"><span class="button-spark">✳</span> Analyze code <span class="button-arrow">→</span></button></div>
+        </section>
+
+        <section class="results-section" id="findings" aria-live="polite">
+          <div class="results-heading"><div><div class="results-kicker"><span class="results-pulse"></span> REVIEW RESULTS</div><h2 id="resultsTitle">Your findings will appear here</h2></div><button class="download-button" id="downloadReport" type="button" disabled><span>↓</span> Download report</button></div>
+          <div class="empty-state" id="emptyState"><span class="empty-icon">⌕</span><strong>Ready when you are</strong><p>Run a review to see potential risks, severity, and secure remediation steps.</p></div>
+          <div class="results-content hidden" id="resultsContent">
+            <div class="summary-strip">
+              <div class="score-card"><div class="score-ring" id="scoreRing"><span id="scoreValue">—</span></div><div><strong id="scoreLabel">Review score</strong><small id="scoreCaption">Based on findings in this snippet</small></div></div>
+              <div class="stat"><strong class="critical-text" id="criticalCount">0</strong><span>CRITICAL</span></div>
+              <div class="stat"><strong class="high-text" id="highCount">0</strong><span>HIGH</span></div>
+              <div class="stat"><strong class="medium-text" id="mediumCount">0</strong><span>MEDIUM</span></div>
+              <div class="stat"><strong class="low-text" id="lowCount">0</strong><span>LOW</span></div>
+              <div class="summary-total"><strong id="totalCount">0</strong><span>total findings</span></div>
+            </div>
+            <div class="finding-toolbar"><div><h3>Findings <span id="findingCount">0</span></h3><span class="finding-subtitle">Prioritized by severity</span></div><label class="filter-wrap"><span class="visually-hidden">Filter findings by severity</span><select id="severityFilter"><option value="all">All severities</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select><span>⌄</span></label></div>
+            <div class="finding-list" id="findingList"></div>
+            <div class="clean-state hidden" id="cleanState"><span>✓</span><div><strong>No matching patterns found</strong><p>This is not proof of security. Manual review and broader testing are still recommended.</p></div></div>
+          </div>
+        </section>
+
+        <section class="guidelines-card" id="guidelines">
+          <div class="guidelines-icon">✳</div><div class="guidelines-copy"><span>SECURE CODING PRACTICE</span><strong>Good security starts before the first finding.</strong><p>Validate input at trust boundaries, use safe framework defaults, and keep dependencies patched.</p></div><a href="https://cheatsheetseries.owasp.org/" target="_blank" rel="noreferrer">Explore OWASP guides <span>↗</span></a>
+        </section>
+        <footer class="page-footer"><span>Sentinel <span>·</span> Secure code, confidently shipped.</span><span>Heuristic static checks · Not a substitute for a full security audit</span></footer>
+      </main>
+    </div>
+  </body>
+</html>
